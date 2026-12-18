@@ -1,10 +1,12 @@
+
 {
   "name": "Class Attendance",
   "short_name": "Attendance",
-  "start_url": "./index.html",
+  "description": "Offline student attendance management",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f2f5f8",
-  "theme_color": "#10243a",
-  "description": "Offline attendance for your class",
-  "icons": []
+  "theme_color": "#10243a"
 }
