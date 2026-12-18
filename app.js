@@ -1,82 +1,76 @@
 
+/* =========================================
+   CLASS ATTENDANCE APP
+   Complete app.js
+   ========================================= */
+
 const STUDENTS = [
-{"roll":"301","name":"ANISH GOWDA SM"},
-{"roll":"302","name":"ARYAN GOWDA N R"},
-{"roll":"303","name":"AYUSH R"},
-{"roll":"304","name":"BHANUPRAKASH HD"},
-{"roll":"305","name":"BHARATH S"},
-{"roll":"306","name":"BHAVANI"},
-{"roll":"308","name":"CHANDAN KR"},
-{"roll":"309","name":"CHETHAN M"},
-{"roll":"311","name":"DARSHANΝΑΙΚ Κ"},
-{"roll":"314","name":"DHANUSH K"},
-{"roll":"315","name":"DINESH M"},
-{"roll":"317","name":"GANESH S"},
-{"roll":"318","name":"GAUTAM M ISHWAR"},
-{"roll":"319","name":"HARSHA B T"},
-{"roll":"320","name":"HARSHA RG"},
-{"roll":"321","name":"HARSHAVARDHAN K"},
-{"roll":"324","name":"HEMANTH KG"},
-{"roll":"322","name":"HARSHITHGOWDA RK"},
-{"roll":"325","name":"HEMANTH KUMAR G"},
-{"roll":"326","name":"HEMANTH KUMAR M"},
-{"roll":"327","name":"JHENKAR GOWDA H K"},
-{"roll":"329","name":"LIKHITHGOWDA K N"},
-{"roll":"330","name":"LIKITH S"},
-{"roll":"331","name":"MAMATHA R"},
-{"roll":"332","name":"MANJU GOWDA T A"},
-{"roll":"333","name":"MEENA B"},
-{"roll":"334","name":"MITHUN RAJ BS"},
-{"roll":"335","name":"MOHITHA CS"},
-{"roll":"149","name":"TEERTH KUMAR"},
-{"roll":"337","name":"NANDAN K"},
-{"roll":"339","name":"PAVANKUMAR HR"},
-{"roll":"340","name":"PRAJWAL AN"},
-{"roll":"341","name":"PRASAD K Η"},
-{"roll":"342","name":"PRASHANTH A"},
-{"roll":"343","name":"RAKSHITH S"},
-{"roll":"344","name":"RAMCHARAN S"},
-{"roll":"345","name":"ROHITH M"},
-{"roll":"346","name":"S PREETHAM"},
-{"roll":"348","name":"SHASHIKUMAR HM"},
-{"roll":"349","name":"SPANDANA"},
-{"roll":"350","name":"SRINIVASAGOWDA CL"},
-{"roll":"351","name":"SYED NIZAM"},
-{"roll":"352","name":"T DHEERAJ"},
-{"roll":"353","name":"TAPPAYYAGARI AJAY KUMAR"},
-{"roll":"354","name":"TEJAS CL"},
-{"roll":"356","name":"ULLAS N J"},
-{"roll":"357","name":"VIJAY L"},
-{"roll":"358","name":"YASHWANTH B T"},
-{"roll":"359","name":"YASHWANTH N"},
-{"roll":"360","name":"YOGESH GOWDA GN"},
-{"roll":"313","name":"DARSHAN BS"},
-{"roll":"058","name":"YOGESH A"},
-{"roll":"361","name":"ARJUN BS"},
-{"roll":"362","name":"CHETHAN D"},
-{"roll":"363","name":"DEEPAK J"},
-{"roll":"364","name":"MOHAN KUMARPM"},
-{"roll":"240","name":"RAKESH GOWDA G"}
+  {"roll":"301","name":"ANISH GOWDA SM"},
+  {"roll":"302","name":"ARYAN GOWDA N R"},
+  {"roll":"303","name":"AYUSH R"},
+  {"roll":"304","name":"BHANUPRAKASH HD"},
+  {"roll":"305","name":"BHARATH S"},
+  {"roll":"306","name":"BHAVANI"},
+  {"roll":"308","name":"CHANDAN KR"},
+  {"roll":"309","name":"CHETHAN M"},
+  {"roll":"311","name":"DARSHANΝΑΙΚ Κ"},
+  {"roll":"314","name":"DHANUSH K"},
+  {"roll":"315","name":"DINESH M"},
+  {"roll":"317","name":"GANESH S"},
+  {"roll":"318","name":"GAUTAM M ISHWAR"},
+  {"roll":"319","name":"HARSHA B T"},
+  {"roll":"320","name":"HARSHA RG"},
+  {"roll":"321","name":"HARSHAVARDHAN K"},
+  {"roll":"324","name":"HEMANTH KG"},
+  {"roll":"322","name":"HARSHITHGOWDA RK"},
+  {"roll":"325","name":"HEMANTH KUMAR G"},
+  {"roll":"326","name":"HEMANTH KUMAR M"},
+  {"roll":"327","name":"JHENKAR GOWDA H K"},
+  {"roll":"329","name":"LIKHITHGOWDA K N"},
+  {"roll":"330","name":"LIKITH S"},
+  {"roll":"331","name":"MAMATHA R"},
+  {"roll":"332","name":"MANJU GOWDA T A"},
+  {"roll":"333","name":"MEENA B"},
+  {"roll":"334","name":"MITHUN RAJ BS"},
+  {"roll":"335","name":"MOHITHA CS"},
+  {"roll":"149","name":"TEERTH KUMAR"},
+  {"roll":"337","name":"NANDAN K"},
+  {"roll":"339","name":"PAVANKUMAR HR"},
+  {"roll":"340","name":"PRAJWAL AN"},
+  {"roll":"341","name":"PRASAD K Η"},
+  {"roll":"342","name":"PRASHANTH A"},
+  {"roll":"343","name":"RAKSHITH S"},
+  {"roll":"344","name":"RAMCHARAN S"},
+  {"roll":"345","name":"ROHITH M"},
+  {"roll":"346","name":"S PREETHAM"},
+  {"roll":"348","name":"SHASHIKUMAR HM"},
+  {"roll":"349","name":"SPANDANA"},
+  {"roll":"350","name":"SRINIVASAGOWDA CL"},
+  {"roll":"351","name":"SYED NIZAM"},
+  {"roll":"352","name":"T DHEERAJ"},
+  {"roll":"353","name":"TAPPAYYAGARI AJAY KUMAR"},
+  {"roll":"354","name":"TEJAS CL"},
+  {"roll":"356","name":"ULLAS N J"},
+  {"roll":"357","name":"VIJAY L"},
+  {"roll":"358","name":"YASHWANTH B T"},
+  {"roll":"359","name":"YASHWANTH N"},
+  {"roll":"360","name":"YOGESH GOWDA GN"},
+  {"roll":"313","name":"DARSHAN BS"},
+  {"roll":"058","name":"YOGESH A"},
+  {"roll":"361","name":"ARJUN BS"},
+  {"roll":"362","name":"CHETHAN D"},
+  {"roll":"363","name":"DEEPAK J"},
+  {"roll":"364","name":"MOHAN KUMARPM"},
+  {"roll":"240","name":"RAKESH GOWDA G"}
 ];
 
 const STORAGE_KEY = "classAttendance_v1";
-const $ = (s) => document.querySelector(s);
+const $ = (selector) => document.querySelector(selector);
 
 const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 };
-
-function formatDate(dateString) {
-  if (!dateString) return "";
-  const [year, month, day] = dateString.split("-");
-  return `${day}-${month}-${year}`;
-}
-
-let state = loadState();
-let mode = "manual";
-let currentIndex = 0;
-let typed = "";
 
 function loadState() {
   try {
@@ -85,6 +79,15 @@ function loadState() {
     return {records:{}};
   }
 }
+
+let state = loadState();
+let mode = "manual";
+let currentIndex = 0;
+let typed = "";
+
+/* =========================================
+   DATE AND STORAGE
+   ========================================= */
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -106,9 +109,33 @@ function setStatus(roll, status) {
   render();
 }
 
+function formatReportDate(dateString) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+
+  const weekdays = [
+    "Sunday", "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday"
+  ];
+
+  return `${String(day).padStart(2,"0")}/${String(month).padStart(2,"0")}/${year}, ${weekdays[date.getDay()]}`;
+}
+
+function formatStudentName(name) {
+  return name
+    .toLowerCase()
+    .split(" ")
+    .map(word => word
+      ? word.charAt(0).toUpperCase() + word.slice(1)
+      : ""
+    )
+    .join(" ");
+}
+
 function counts() {
   const r = dateRecord();
-  let p = 0, a = 0;
+  let p = 0;
+  let a = 0;
 
   for (const s of STUDENTS) {
     if (r[s.roll] === "Present") p++;
@@ -116,11 +143,16 @@ function counts() {
   }
 
   return {
-    p, a,
+    p,
+    a,
     total: STUDENTS.length,
     unmarked: STUDENTS.length - p - a
   };
 }
+
+/* =========================================
+   DISPLAY
+   ========================================= */
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({
@@ -138,10 +170,12 @@ function studentByRoll(roll) {
 
 function renderStats() {
   const c = counts();
+
   $("#totalCount").textContent = c.total;
   $("#presentCount").textContent = c.p;
   $("#absentCount").textContent = c.a;
   $("#unmarkedCount").textContent = c.unmarked;
+
   $("#progressFill").style.width =
     `${(c.p+c.a)/c.total*100}%`;
 }
@@ -150,7 +184,10 @@ function renderManual() {
   const roll = typed.trim();
   const s = studentByRoll(roll);
 
-  $("#typedRoll").textContent = typed || "—";
+  // Supports both HTML versions, with or without typedRoll.
+  if ($("#typedRoll")) {
+    $("#typedRoll").textContent = typed || "—";
+  }
 
   $("#manualResult").innerHTML = s
     ? `<div class="found">
@@ -174,11 +211,13 @@ function renderManual() {
 
   $("#manualPresent").textContent =
     s && statusOf(s.roll) === "Present"
-      ? "Present ✓" : "Mark Present";
+      ? "Present ✓"
+      : "Mark Present";
 
   $("#manualAbsent").textContent =
     s && statusOf(s.roll) === "Absent"
-      ? "Absent ✓" : "Mark Absent";
+      ? "Absent ✓"
+      : "Mark Absent";
 }
 
 function nextUnmarkedIndex(start=0) {
@@ -196,7 +235,7 @@ function nextUnmarkedIndex(start=0) {
 }
 
 function renderSequential() {
-  let s = STUDENTS[currentIndex];
+  const s = STUDENTS[currentIndex];
   if (!s) return;
 
   const c = counts();
@@ -215,7 +254,8 @@ function renderSequential() {
 
   $("#seqNext").textContent =
     currentIndex === STUDENTS.length-1
-      ? "Last student" : "Skip / Next";
+      ? "Last student"
+      : "Next / Skip";
 
   $("#seqProgress").textContent =
     `${c.p+c.a} of ${c.total} marked`;
@@ -258,26 +298,39 @@ function switchMode(m) {
   $("#listPanel").hidden = m !== "list";
 }
 
+/* =========================================
+   MANUAL ENTRY
+   ========================================= */
+
 function key(k) {
-  if (k === "clear") typed = "";
-  else if (k === "back") typed = typed.slice(0,-1);
-  else if (typed.length < 4) typed += k;
+  if (k === "clear") {
+    typed = "";
+  } else if (k === "back") {
+    typed = typed.slice(0,-1);
+  } else if (typed.length < 4) {
+    typed += k;
+  }
 
   $("#rollInput").value = typed;
   renderManual();
 }
 
-function markManual(st) {
+function markManual(status) {
   const s = studentByRoll(typed.trim());
   if (!s) return;
-  setStatus(s.roll, st);
+
+  setStatus(s.roll, status);
 }
 
-function markSequential(st) {
+/* =========================================
+   ONE-BY-ONE ATTENDANCE
+   ========================================= */
+
+function markSequential(status) {
   const s = STUDENTS[currentIndex];
   if (!s) return;
 
-  dateRecord()[s.roll] = st;
+  dateRecord()[s.roll] = status;
   saveState();
 
   const next = nextUnmarkedIndex(currentIndex+1);
@@ -289,6 +342,10 @@ function markSequential(st) {
   render();
 }
 
+/* =========================================
+   FINISH ATTENDANCE
+   ========================================= */
+
 function finishAttendance() {
   const c = counts();
 
@@ -297,58 +354,52 @@ function finishAttendance() {
     return;
   }
 
+  const date = formatReportDate($("#attendanceDate").value);
+
   if (!confirm(
-    `Mark all ${c.unmarked} remaining unmarked students as ABSENT for ${formatDate($("#attendanceDate").value)}?`
+    `Mark all ${c.unmarked} remaining students as ABSENT for ${date}?`
   )) return;
 
   const r = dateRecord();
 
   for (const s of STUDENTS) {
-    if (!r[s.roll]) r[s.roll] = "Absent";
+    if (!r[s.roll]) {
+      r[s.roll] = "Absent";
+    }
   }
 
   saveState();
   render();
+
   alert("Attendance completed. Remaining students marked absent.");
 }
 
-/* SHARE AND COPY REPORT */
+/* =========================================
+   SHARE AND COPY REPORT
+   PRESENT LIST ONLY
+   ========================================= */
 
 function reportText() {
-  const c = counts();
   const r = dateRecord();
-  const d = formatDate($("#attendanceDate").value);
+  const date = formatReportDate($("#attendanceDate").value);
 
-  const present = STUDENTS.filter(s => r[s.roll] === "Present");
-  const absent = STUDENTS.filter(s => r[s.roll] === "Absent");
-  const pending = STUDENTS.filter(s => !r[s.roll]);
+  const present = STUDENTS.filter(
+    s => r[s.roll] === "Present"
+  );
 
   const lines = [
-    "CLASS ATTENDANCE REPORT",
-    `Date: ${d}`,
+    `Today's (${date}) Attendance Report`,
     "",
-    `Total Students: ${c.total}`,
-    `Present: ${c.p}`,
-    `Absent: ${c.a}`,
-    `Pending: ${c.unmarked}`,
-    "",
-    "🟢 PRESENT STUDENTS",
-    ...(present.length
-      ? present.map(s => `${STUDENTS.indexOf(s)+1}. ${s.name}`)
-      : ["None"]),
-    "",
-    "🔴 ABSENT STUDENTS",
-    ...(absent.length
-      ? absent.map(s => `${STUDENTS.indexOf(s)+1}. ${s.name}`)
-      : ["None"])
+    "Present List"
   ];
 
-  if (pending.length) {
-    lines.push(
-      "",
-      "🟡 NOT YET MARKED",
-      ...pending.map(s => `${STUDENTS.indexOf(s)+1}. ${s.name}`)
-    );
+  if (present.length === 0) {
+    lines.push("No students marked present.");
+  } else {
+    present.forEach((s, index) => {
+      const name = formatStudentName(s.name);
+      lines.push(`${index+1}.)${name}`);
+    });
   }
 
   return lines.join("\n");
@@ -360,8 +411,8 @@ async function shareReport() {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: "Attendance Report",
-        text
+        title: "Today's Attendance Report",
+        text: text
       });
       return;
     } catch (e) {
@@ -380,7 +431,10 @@ async function copyReport() {
 
   try {
     await navigator.clipboard.writeText(text);
-    alert("Attendance report copied. Paste it into the parents' WhatsApp group.");
+
+    alert(
+      "Attendance report copied. Paste it into the parents' WhatsApp group."
+    );
   } catch {
     const t = document.createElement("textarea");
     t.value = text;
@@ -388,21 +442,24 @@ async function copyReport() {
     t.select();
     document.execCommand("copy");
     t.remove();
+
     alert("Attendance report copied.");
   }
 }
 
-/* CSV EXPORT - REGISTRATION NUMBERS ARE RETAINED */
+/* =========================================
+   CSV EXPORT
+   REGISTRATION NUMBERS INCLUDED
+   ========================================= */
 
 function exportCSV() {
   const rawDate = $("#attendanceDate").value;
-  const d = formatDate(rawDate);
   const r = dateRecord();
 
   const rows = [
     ["Date", "Registration Number", "Student Name", "Status"],
     ...STUDENTS.map(s => [
-      d,
+      formatReportDate(rawDate),
       s.roll,
       s.name,
       r[s.roll] || "Not marked"
@@ -429,10 +486,17 @@ function exportCSV() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/* =========================================
+   RESET DATE
+   ========================================= */
+
 function resetDay() {
-  if (!confirm("Clear all attendance marks for this date?")) return;
+  if (!confirm("Clear all attendance marks for this date?")) {
+    return;
+  }
 
   delete state.records[$("#attendanceDate").value];
+
   saveState();
 
   currentIndex = 0;
@@ -442,7 +506,9 @@ function resetDay() {
   render();
 }
 
-/* BUTTON EVENTS */
+/* =========================================
+   EVENT LISTENERS
+   ========================================= */
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
@@ -452,31 +518,71 @@ document.addEventListener("click", e => {
   if (b.dataset.mode) switchMode(b.dataset.mode);
 });
 
-$("#manualPresent").addEventListener("click", () => markManual("Present"));
-$("#manualAbsent").addEventListener("click", () => markManual("Absent"));
+$("#manualPresent").addEventListener(
+  "click",
+  () => markManual("Present")
+);
 
-$("#seqPresent").addEventListener("click", () => markSequential("Present"));
-$("#seqAbsent").addEventListener("click", () => markSequential("Absent"));
+$("#manualAbsent").addEventListener(
+  "click",
+  () => markManual("Absent")
+);
+
+$("#seqPresent").addEventListener(
+  "click",
+  () => markSequential("Present")
+);
+
+$("#seqAbsent").addEventListener(
+  "click",
+  () => markSequential("Absent")
+);
 
 $("#seqBack").addEventListener("click", () => {
-  currentIndex = Math.max(0,currentIndex-1);
+  currentIndex = Math.max(0, currentIndex-1);
   render();
 });
 
 $("#seqNext").addEventListener("click", () => {
-  currentIndex = Math.min(STUDENTS.length-1,currentIndex+1);
+  currentIndex = Math.min(
+    STUDENTS.length-1,
+    currentIndex+1
+  );
   render();
 });
 
-$("#finishBtn").addEventListener("click", finishAttendance);
-$("#shareBtn").addEventListener("click", shareReport);
-$("#copyBtn").addEventListener("click", copyReport);
-$("#csvBtn").addEventListener("click", exportCSV);
-$("#resetBtn").addEventListener("click", resetDay);
+$("#finishBtn").addEventListener(
+  "click",
+  finishAttendance
+);
+
+$("#shareBtn").addEventListener(
+  "click",
+  shareReport
+);
+
+$("#copyBtn").addEventListener(
+  "click",
+  copyReport
+);
+
+$("#csvBtn").addEventListener(
+  "click",
+  exportCSV
+);
+
+$("#resetBtn").addEventListener(
+  "click",
+  resetDay
+);
 
 $("#attendanceDate").addEventListener("change", () => {
   currentIndex = nextUnmarkedIndex(0);
-  if (currentIndex < 0) currentIndex = 0;
+
+  if (currentIndex < 0) {
+    currentIndex = 0;
+  }
+
   render();
 });
 
@@ -487,20 +593,29 @@ $("#rollInput").addEventListener("input", e => {
 });
 
 $("#rollInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") renderManual();
+  if (e.key === "Enter") {
+    renderManual();
+  }
 });
+
+/* =========================================
+   APP START
+   ========================================= */
+
+$("#attendanceDate").value = today();
 
 $("#manualPresent").disabled = true;
 $("#manualAbsent").disabled = true;
 
-$("#attendanceDate").value = today();
 render();
 switchMode("manual");
 
-/* OFFLINE SUPPORT */
+/* OFFLINE SERVICE WORKER */
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker
+      .register("./sw.js")
+      .catch(error => console.log("Offline setup:", error));
   });
 }
