@@ -1,13 +1,12 @@
 
-// ============================================
-// CLASS ATTENDANCE APP
-// ============================================
+// ==========================================
+// CLASS ATTENDANCE - CORRECTED VERSION
+// ==========================================
 
-// IMPORTANT: Do not change this key.
-// It preserves your previously saved attendance.
+// DO NOT CHANGE: preserves existing attendance records.
 const STORAGE_KEY = "classAttendance_v1";
 
-// Student list: original order and registration numbers.
+// Original student roster from the repository.
 const STUDENTS = [
   {roll:"301",name:"ANISH GOWDA SM"},
   {roll:"302",name:"ARYAN GOWDA N R"},
@@ -79,9 +78,12 @@ function today() {
   ].join("-");
 }
 
-function formatReportDate(dateString) {
-  const [year, month, day] = dateString.split("-").map(Number);
+function formatReportDate(value) {
+  if (!value) value = today();
+
+  const [year, month, day] = value.split("-").map(Number);
   const date = new Date(year, month - 1, day);
+
   const weekdays = [
     "Sunday", "Monday", "Tuesday", "Wednesday",
     "Thursday", "Friday", "Saturday"
@@ -91,22 +93,25 @@ function formatReportDate(dateString) {
 }
 
 function updateDateDisplay() {
-  const selectedDate = $("#attendanceDate").value || today();
-  $("#dateDayText").textContent = formatReportDate(selectedDate);
+  $("#dateDayText").textContent =
+    formatReportDate($("#attendanceDate").value);
 }
 
-// ============================================
+// ==========================================
 // STORAGE
-// ============================================
+// ==========================================
 
 function loadState() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      records: {}
-    };
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && saved.records && typeof saved.records === "object") {
+      return saved;
+    }
   } catch (error) {
-    return { records: {} };
+    console.error("Could not load attendance:", error);
   }
+
+  return {records: {}};
 }
 
 let state = loadState();
@@ -114,12 +119,21 @@ let currentIndex = 0;
 let typed = "";
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    alert("Unable to save attendance. Check your browser storage.");
+    console.error(error);
+  }
 }
 
 function dateRecord() {
   const date = $("#attendanceDate").value || today();
-  state.records[date] ||= {};
+
+  if (!state.records[date]) {
+    state.records[date] = {};
+  }
+
   return state.records[date];
 }
 
@@ -133,13 +147,9 @@ function setStatus(roll, status) {
   render();
 }
 
-// ============================================
-// STUDENT HELPERS
-// ============================================
-
-function studentByRoll(roll) {
-  return STUDENTS.find(student => student.roll === roll);
-}
+// ==========================================
+// HELPERS
+// ==========================================
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -149,6 +159,20 @@ function esc(value) {
     '"': "&quot;",
     "'": "&#39;"
   })[character]);
+}
+
+function studentByRoll(roll) {
+  return STUDENTS.find(student => student.roll === roll);
+}
+
+function formatStudentName(name) {
+  return name
+    .toLowerCase()
+    .split(" ")
+    .map(word => word
+      ? word.charAt(0).toUpperCase() + word.slice(1)
+      : "")
+    .join(" ");
 }
 
 function counts() {
@@ -169,9 +193,9 @@ function counts() {
   };
 }
 
-// ============================================
-// DISPLAY COUNTS AND PROGRESS
-// ============================================
+// ==========================================
+// STATISTICS
+// ==========================================
 
 function renderStats() {
   const c = counts();
@@ -182,22 +206,17 @@ function renderStats() {
   $("#unmarkedCount").textContent = c.unmarked;
 
   const completed = c.present + c.absent;
+
   $("#progressFill").style.width =
     `${(completed / c.total) * 100}%`;
 }
 
-// ============================================
+// ==========================================
 // MANUAL ENTRY
-// ============================================
+// ==========================================
 
 function renderManual() {
-  const roll = typed.trim();
-  const student = studentByRoll(roll);
-
-  // Keep this guard to avoid an error if typedRoll is absent.
-  if ($("#typedRoll")) {
-    $("#typedRoll").textContent = typed || "—";
-  }
+  const student = studentByRoll(typed.trim());
 
   if (student) {
     const status = statusOf(student.roll);
@@ -217,7 +236,7 @@ function renderManual() {
   } else {
     $("#manualResult").innerHTML = `
       <div class="hint">
-        ${roll
+        ${typed
           ? "No student found for this roll number."
           : "Enter a roll number using the keypad."}
       </div>
@@ -238,7 +257,7 @@ function renderManual() {
       : "Mark Absent";
 }
 
-function keyPress(key) {
+function keypadPress(key) {
   if (key === "clear") {
     typed = "";
   } else if (key === "back") {
@@ -258,9 +277,9 @@ function markManual(status) {
   setStatus(student.roll, status);
 }
 
-// ============================================
-// ONE-BY-ONE ATTENDANCE
-// ============================================
+// ==========================================
+// ONE-BY-ONE MODE
+// ==========================================
 
 function nextUnmarkedIndex(start = 0) {
   const record = dateRecord();
@@ -278,6 +297,7 @@ function nextUnmarkedIndex(start = 0) {
 
 function renderSequential() {
   const student = STUDENTS[currentIndex];
+
   if (!student) return;
 
   const c = counts();
@@ -302,6 +322,9 @@ function renderSequential() {
 
   $("#seqProgress").textContent =
     `${c.present + c.absent} of ${c.total} marked`;
+
+  $("#seqPresent").disabled = status === "Present";
+  $("#seqAbsent").disabled = status === "Absent";
 }
 
 function markSequential(status) {
@@ -316,18 +339,15 @@ function markSequential(status) {
   if (next !== -1) {
     currentIndex = next;
   } else {
-    currentIndex = Math.min(
-      currentIndex + 1,
-      STUDENTS.length - 1
-    );
+    currentIndex = STUDENTS.length - 1;
   }
 
   render();
 }
 
-// ============================================
+// ==========================================
 // STUDENT LIST
-// ============================================
+// ==========================================
 
 function renderList() {
   const record = dateRecord();
@@ -350,9 +370,9 @@ function renderList() {
   }).join("");
 }
 
-// ============================================
-// MAIN RENDER
-// ============================================
+// ==========================================
+// RENDER EVERYTHING
+// ==========================================
 
 function render() {
   updateDateDisplay();
@@ -362,9 +382,9 @@ function render() {
   renderList();
 }
 
-// ============================================
-// CHANGE MODE
-// ============================================
+// ==========================================
+// MODE SWITCHING
+// ==========================================
 
 function switchMode(mode) {
   document.querySelectorAll(".tab").forEach(button => {
@@ -379,25 +399,23 @@ function switchMode(mode) {
   $("#listPanel").hidden = mode !== "list";
 }
 
-// ============================================
+// ==========================================
 // FINISH ATTENDANCE
-// ============================================
+// ==========================================
 
 function finishAttendance() {
   const c = counts();
 
   if (c.unmarked === 0) {
-    alert("All students already have an attendance status.");
+    alert("All students are already marked.");
     return;
   }
 
-  const date = $("#attendanceDate").value;
+  const date = formatReportDate($("#attendanceDate").value);
 
-  const confirmed = confirm(
-    `Mark all ${c.unmarked} remaining unmarked students as ABSENT for ${date}?`
-  );
-
-  if (!confirmed) return;
+  if (!confirm(
+    `Mark all ${c.unmarked} pending students as ABSENT for ${date}?`
+  )) return;
 
   const record = dateRecord();
 
@@ -410,18 +428,18 @@ function finishAttendance() {
   saveState();
   render();
 
-  alert("Attendance completed. Remaining students marked absent.");
+  alert("Attendance completed successfully.");
 }
 
-// ============================================
-// PRESENT-ONLY SHARE / COPY REPORT
-// ============================================
+// ==========================================
+// PRESENT-ONLY REPORT
+// ==========================================
 
 function reportText() {
   const record = dateRecord();
   const date = formatReportDate($("#attendanceDate").value);
 
-  const presentStudents = STUDENTS.filter(
+  const present = STUDENTS.filter(
     student => record[student.roll] === "Present"
   );
 
@@ -431,11 +449,13 @@ function reportText() {
     "Present List"
   ];
 
-  if (presentStudents.length === 0) {
+  if (present.length === 0) {
     lines.push("No students marked present.");
   } else {
-    presentStudents.forEach((student, index) => {
-      lines.push(`${index + 1}.)${student.name}`);
+    present.forEach((student, index) => {
+      lines.push(
+        `${index + 1}.)${formatStudentName(student.name)}`
+      );
     });
   }
 
@@ -467,32 +487,41 @@ async function copyReport() {
   const text = reportText();
 
   try {
-    await navigator.clipboard.writeText(text);
-    alert("Present list copied. You can paste it into WhatsApp.");
-  } catch (error) {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand("copy");
-    textarea.remove();
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
 
-    alert("Present list copied.");
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      if (!copied) throw new Error("Copy failed");
+    }
+
+    alert("Present list copied successfully.");
+  } catch (error) {
+    alert("Copy failed. Please try Share report instead.");
+    console.error(error);
   }
 }
 
-// ============================================
+// ==========================================
 // CSV EXPORT
-// ============================================
+// ==========================================
 
 function exportCSV() {
-  const date = $("#attendanceDate").value;
+  const rawDate = $("#attendanceDate").value;
   const record = dateRecord();
 
   const rows = [
-    ["Date", "Roll Number", "Student Name", "Status"],
+    ["Date", "Registration Number", "Student Name", "Status"],
     ...STUDENTS.map(student => [
-      date,
+      formatReportDate(rawDate),
       student.roll,
       student.name,
       record[student.roll] || "Not marked"
@@ -507,43 +536,45 @@ function exportCSV() {
 
   const blob = new Blob(
     ["\ufeff" + csv],
-    { type: "text/csv;charset=utf-8" }
+    {type: "text/csv;charset=utf-8"}
   );
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = `attendance-${date}.csv`;
+  link.download = `attendance-${rawDate}.csv`;
+  document.body.appendChild(link);
   link.click();
+  link.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// ============================================
-// CLEAR ONE DATE
-// ============================================
+// ==========================================
+// CLEAR SELECTED DATE
+// ==========================================
 
 function resetDay() {
   const date = $("#attendanceDate").value;
 
-  if (!confirm(`Clear all attendance marks for ${date}?`)) {
-    return;
-  }
+  if (!confirm(
+    `Clear all attendance marks for ${formatReportDate(date)}?`
+  )) return;
 
   delete state.records[date];
   saveState();
 
-  currentIndex = 0;
   typed = "";
   $("#rollInput").value = "";
+  currentIndex = 0;
 
   render();
 }
 
-// ============================================
+// ==========================================
 // EVENT LISTENERS
-// ============================================
+// ==========================================
 
 // Tabs and keypad
 document.addEventListener("click", event => {
@@ -551,7 +582,7 @@ document.addEventListener("click", event => {
   if (!button) return;
 
   if (button.dataset.key) {
-    keyPress(button.dataset.key);
+    keypadPress(button.dataset.key);
   }
 
   if (button.dataset.mode) {
@@ -559,7 +590,7 @@ document.addEventListener("click", event => {
   }
 });
 
-// Manual attendance
+// Manual buttons
 $("#manualPresent").addEventListener("click", () => {
   markManual("Present");
 });
@@ -568,7 +599,7 @@ $("#manualAbsent").addEventListener("click", () => {
   markManual("Absent");
 });
 
-// One-by-one attendance
+// Sequential buttons
 $("#seqPresent").addEventListener("click", () => {
   markSequential("Present");
 });
@@ -590,14 +621,14 @@ $("#seqNext").addEventListener("click", () => {
   render();
 });
 
-// Finish, share, copy, CSV and reset
+// Other actions
 $("#finishBtn").addEventListener("click", finishAttendance);
 $("#shareBtn").addEventListener("click", shareReport);
 $("#copyBtn").addEventListener("click", copyReport);
 $("#csvBtn").addEventListener("click", exportCSV);
 $("#resetBtn").addEventListener("click", resetDay);
 
-// Manual roll number typing
+// Manual typing
 $("#rollInput").addEventListener("input", event => {
   typed = event.target.value.replace(/\D/g, "").slice(0, 4);
   event.target.value = typed;
@@ -610,45 +641,59 @@ $("#rollInput").addEventListener("keydown", event => {
   }
 });
 
-// Date picker: update date, weekday and selected day's attendance.
+// Date change: update weekday and attendance for that date.
 $("#attendanceDate").addEventListener("change", () => {
+  if (!$("#attendanceDate").value) {
+    $("#attendanceDate").value = today();
+  }
+
   currentIndex = nextUnmarkedIndex(0);
 
-  if (currentIndex === -1) {
-    currentIndex = 0;
-  }
+  if (currentIndex === -1) currentIndex = 0;
 
   render();
   switchMode("sequential");
 });
 
-// ============================================
+// ==========================================
 // APP START
-// ============================================
+// ==========================================
 
-// Automatically use today's local date when the app opens.
+// Set today's date BEFORE loading attendance.
 $("#attendanceDate").value = today();
 
-// Start at the first student who has not been marked.
+// Start at first pending student.
 currentIndex = nextUnmarkedIndex(0);
+if (currentIndex === -1) currentIndex = 0;
 
-if (currentIndex === -1) {
-  currentIndex = 0;
-}
-
-// Disable manual buttons until a valid roll number is entered.
-$("#manualPresent").disabled = true;
-$("#manualAbsent").disabled = true;
-
-// Render and open One-by-one mode by default.
+// Start with One by one mode.
 render();
 switchMode("sequential");
 
-// Register offline support.
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
+// If the page is reopened after midnight,
+// update the date only when it was still set to yesterday's today.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && $("#attendanceDate").value === window.appOpenedDate) {
+    const newDate = today();
+
+    if ($("#attendanceDate").value !== newDate) {
+      $("#attendanceDate").value = newDate;
+      currentIndex = nextUnmarkedIndex(0);
+      if (currentIndex === -1) currentIndex = 0;
+      render();
+    }
+  }
+});
+
+window.appOpenedDate = today();
+
+// ==========================================
+// OFFLINE SUPPORT
+// ==========================================
+
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("./sw.js")
-      .catch(error => console.log("Offline setup:", error));
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Offline setup error:", error));
   });
 }
