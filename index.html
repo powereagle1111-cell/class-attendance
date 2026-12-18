@@ -3,15 +3,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10243a">
+
   <title>Class Attendance</title>
+
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
 <main class="app">
 
+  <!-- HEADER -->
   <header>
     <div class="brand">
       <div class="logo">✓</div>
@@ -28,21 +32,47 @@
     </label>
   </header>
 
+  <!-- ATTENDANCE SUMMARY -->
   <section class="stats">
-    <div class="stat"><b id="totalCount">57</b><span>Total</span></div>
-    <div class="stat green"><b id="presentCount">0</b><span>Present</span></div>
-    <div class="stat red"><b id="absentCount">0</b><span>Absent</span></div>
-    <div class="stat amber"><b id="unmarkedCount">57</b><span>Pending</span></div>
+    <div class="stat">
+      <b id="totalCount">57</b>
+      <span>Total</span>
+    </div>
+
+    <div class="stat green">
+      <b id="presentCount">0</b>
+      <span>Present</span>
+    </div>
+
+    <div class="stat red">
+      <b id="absentCount">0</b>
+      <span>Absent</span>
+    </div>
+
+    <div class="stat amber">
+      <b id="unmarkedCount">57</b>
+      <span>Pending</span>
+    </div>
   </section>
 
+  <!-- PROGRESS -->
   <div class="progress">
     <div id="progressFill"></div>
   </div>
 
+  <!-- NAVIGATION TABS -->
   <nav class="tabs">
-    <button type="button" class="tab" data-mode="manual">Manual entry</button>
-    <button type="button" class="tab active" data-mode="sequential">One by one</button>
-    <button type="button" class="tab" data-mode="list">Student list</button>
+    <button type="button" class="tab" data-mode="manual">
+      Manual entry
+    </button>
+
+    <button type="button" class="tab active" data-mode="sequential">
+      One by one
+    </button>
+
+    <button type="button" class="tab" data-mode="list">
+      Student list
+    </button>
   </nav>
 
   <!-- MANUAL ENTRY -->
@@ -60,7 +90,9 @@
     >
 
     <div id="manualResult" class="result">
-      <div class="hint">Enter a roll number using the keypad.</div>
+      <div class="hint">
+        Enter a roll number using the keypad.
+      </div>
     </div>
 
     <div class="keypad">
@@ -79,16 +111,23 @@
     </div>
 
     <div class="actions two">
-      <button type="button" id="manualPresent" class="primary" disabled>Mark Present</button>
-      <button type="button" id="manualAbsent" class="danger" disabled>Mark Absent</button>
+      <button type="button" id="manualPresent" class="primary" disabled>
+        Mark Present
+      </button>
+
+      <button type="button" id="manualAbsent" class="danger" disabled>
+        Mark Absent
+      </button>
     </div>
   </section>
 
-  <!-- ONE BY ONE -->
+  <!-- ONE-BY-ONE ATTENDANCE -->
   <section id="sequentialPanel" class="panel">
     <div class="seq-top">
       <h2>One-by-one attendance</h2>
-      <span id="seqPosition" class="counter">Student 1 of 57</span>
+      <span id="seqPosition" class="counter">
+        Student 1 of 57
+      </span>
     </div>
 
     <div class="seq-card">
@@ -97,16 +136,28 @@
       <span id="seqStatus" class="status">Not marked</span>
     </div>
 
-    <p id="seqProgress" class="note center">0 of 57 marked</p>
+    <p id="seqProgress" class="note center">
+      0 of 57 marked
+    </p>
 
     <div class="actions two">
-      <button type="button" id="seqPresent" class="primary">✓ Present</button>
-      <button type="button" id="seqAbsent" class="danger">✕ Absent</button>
+      <button type="button" id="seqPresent" class="primary">
+        ✓ Present
+      </button>
+
+      <button type="button" id="seqAbsent" class="danger">
+        ✕ Absent
+      </button>
     </div>
 
     <div class="actions two secondary-actions">
-      <button type="button" id="seqBack" class="secondary">Previous</button>
-      <button type="button" id="seqNext" class="secondary">Next / Skip</button>
+      <button type="button" id="seqBack" class="secondary">
+        Previous
+      </button>
+
+      <button type="button" id="seqNext" class="secondary">
+        Next / Skip
+      </button>
     </div>
 
     <p class="note">
@@ -121,15 +172,19 @@
       <h2>Student list</h2>
       <span class="counter">Original order</span>
     </div>
+
     <div id="studentList" class="student-list"></div>
   </section>
 
-  <!-- FINISH -->
+  <!-- FINISH ATTENDANCE -->
   <section class="finish">
     <div>
       <h3>Finish today's attendance</h3>
-      <p>All remaining unmarked students will be changed to Absent.</p>
+      <p>
+        All remaining unmarked students will be changed to Absent.
+      </p>
     </div>
+
     <button type="button" id="finishBtn" class="finish-btn">
       Finish &amp; mark pending absent
     </button>
@@ -138,15 +193,27 @@
   <!-- REPORT -->
   <section class="report">
     <h3>Share attendance with parents</h3>
-    <p>Only students marked Present will appear in the report.</p>
+    <p>
+      Only students marked Present will appear in the report.
+    </p>
 
     <div class="actions two">
-      <button type="button" id="shareBtn" class="whatsapp">Share report</button>
-      <button type="button" id="copyBtn" class="secondary">Copy report</button>
+      <button type="button" id="shareBtn" class="whatsapp">
+        Share report
+      </button>
+
+      <button type="button" id="copyBtn" class="secondary">
+        Copy report
+      </button>
     </div>
 
-    <button type="button" id="csvBtn" class="wide secondary">Export CSV backup</button>
-    <button type="button" id="resetBtn" class="text-button">Clear this date's attendance</button>
+    <button type="button" id="csvBtn" class="wide secondary">
+      Export CSV backup
+    </button>
+
+    <button type="button" id="resetBtn" class="text-button">
+      Clear this date's attendance
+    </button>
   </section>
 
   <footer>
