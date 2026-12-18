@@ -17,3 +17,353 @@
 [hidden] {
   display: none !important;
 }
+
+/* =========================================
+   RESPONSIVE IMPROVEMENTS
+   Keeps the existing layout and design
+   ========================================= */
+
+/* Better sizing on all devices */
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.panel,
+.finish,
+.report,
+header,
+.stat {
+  min-width: 0;
+}
+
+/* Better PC and laptop experience */
+@media (min-width: 900px) {
+  body {
+    padding: 28px;
+  }
+
+  .app {
+    max-width: 1000px;
+  }
+
+  header {
+    padding: 25px 28px;
+  }
+
+  .stats {
+    gap: 16px;
+  }
+
+  .stat {
+    padding: 19px 12px;
+  }
+
+  .panel,
+  .finish,
+  .report {
+    padding: 24px;
+  }
+
+  .tab {
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+
+  .actions button {
+    min-height: 50px;
+    font-size: 15px;
+  }
+
+  .keypad button {
+    height: 58px;
+  }
+}
+
+/* Tablet screens */
+@media (max-width: 768px) {
+  body {
+    padding: 14px;
+  }
+
+  .app {
+    max-width: 100%;
+  }
+
+  header {
+    gap: 14px;
+  }
+
+  .date-label {
+    min-width: 180px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 13px 5px;
+  }
+
+  .panel,
+  .finish,
+  .report {
+    padding: 17px;
+  }
+
+  .student-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  header {
+    padding: 16px;
+    gap: 15px;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .date-label {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .date-label input {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  /* Keep all four statistics visible */
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 13px;
+  }
+
+  .stat {
+    padding: 12px 3px;
+    border-radius: 10px;
+  }
+
+  .stat b {
+    font-size: 20px;
+  }
+
+  .stat span {
+    font-size: 10px;
+  }
+
+  /* Keep the original three tabs */
+  .tabs {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .tab {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 3px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .panel,
+  .finish,
+  .report {
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+
+  .panel h2 {
+    font-size: 18px;
+  }
+
+  /* Easy-to-use keypad */
+  .keypad {
+    gap: 9px;
+  }
+
+  .keypad button {
+    height: 55px;
+    font-size: 21px;
+  }
+
+  /* Larger touch-friendly buttons */
+  .actions {
+    gap: 9px;
+  }
+
+  .actions.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions button {
+    min-height: 48px;
+    padding: 11px 6px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .seq-card {
+    padding: 24px 12px;
+  }
+
+  .seq-card h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .finish {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .finish-btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  .student-row {
+    gap: 8px;
+    padding: 11px 9px;
+  }
+
+  .student-info {
+    flex: 1 1 130px;
+  }
+
+  .student-info b {
+    overflow-wrap: anywhere;
+  }
+
+  .student-row .status {
+    margin-left: auto;
+  }
+
+  .wide {
+    min-height: 48px;
+  }
+
+  .text-button {
+    min-height: 44px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  body {
+    padding: 7px;
+  }
+
+  header {
+    padding: 13px;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+  }
+
+  .stats {
+    gap: 4px;
+  }
+
+  .stat b {
+    font-size: 18px;
+  }
+
+  .stat span {
+    font-size: 9px;
+  }
+
+  .tab {
+    font-size: 10px;
+    padding: 9px 2px;
+  }
+
+  .panel,
+  .finish,
+  .report {
+    padding: 11px;
+  }
+
+  .actions button {
+    font-size: 12px;
+  }
+
+  .student-row .status {
+    font-size: 10px;
+  }
+}
+
+/* Better keyboard and mouse experience on PC */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled) {
+    transition:
+      filter 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  button:not(:disabled):hover {
+    filter: brightness(0.95);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  input:focus {
+    outline-offset: 2px;
+  }
+}
+
+/* Prevent unwanted horizontal scrolling */
+img,
+input,
+button {
+  max-width: 100%;
+}
+
+.student-list,
+.student-row,
+.found {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
