@@ -1,13 +1,13 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10243a">
   <title>Class Attendance</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <main class="app">
@@ -23,28 +23,16 @@
 
     <label class="date-label">
       Attendance date
-      <span id="dateDayText">18/12/2026, Friday</span>
+      <span id="dateDayText">Loading date...</span>
       <input type="date" id="attendanceDate">
     </label>
   </header>
 
   <section class="stats">
-    <div class="stat">
-      <b id="totalCount">57</b>
-      <span>Total</span>
-    </div>
-    <div class="stat green">
-      <b id="presentCount">0</b>
-      <span>Present</span>
-    </div>
-    <div class="stat red">
-      <b id="absentCount">0</b>
-      <span>Absent</span>
-    </div>
-    <div class="stat amber">
-      <b id="unmarkedCount">57</b>
-      <span>Pending</span>
-    </div>
+    <div class="stat"><b id="totalCount">57</b><span>Total</span></div>
+    <div class="stat green"><b id="presentCount">0</b><span>Present</span></div>
+    <div class="stat red"><b id="absentCount">0</b><span>Absent</span></div>
+    <div class="stat amber"><b id="unmarkedCount">57</b><span>Pending</span></div>
   </section>
 
   <div class="progress">
@@ -52,9 +40,9 @@
   </div>
 
   <nav class="tabs">
-    <button class="tab" data-mode="manual">Manual entry</button>
-    <button class="tab active" data-mode="sequential">One by one</button>
-    <button class="tab" data-mode="list">Student list</button>
+    <button type="button" class="tab" data-mode="manual">Manual entry</button>
+    <button type="button" class="tab active" data-mode="sequential">One by one</button>
+    <button type="button" class="tab" data-mode="list">Student list</button>
   </nav>
 
   <!-- MANUAL ENTRY -->
@@ -71,36 +59,29 @@
       maxlength="4"
     >
 
-    <div id="typedRoll" hidden></div>
-
     <div id="manualResult" class="result">
       <div class="hint">Enter a roll number using the keypad.</div>
     </div>
 
     <div class="keypad">
-      <button data-key="1">1</button>
-      <button data-key="2">2</button>
-      <button data-key="3">3</button>
-      <button data-key="4">4</button>
-      <button data-key="5">5</button>
-      <button data-key="6">6</button>
-      <button data-key="7">7</button>
-      <button data-key="8">8</button>
-      <button data-key="9">9</button>
-      <button data-key="clear" class="utility">Clear</button>
-      <button data-key="0">0</button>
-      <button data-key="back" class="utility">⌫</button>
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" data-key="clear" class="utility">Clear</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" data-key="back" class="utility">⌫</button>
     </div>
 
     <div class="actions two">
-      <button id="manualPresent" class="primary" disabled>Mark Present</button>
-      <button id="manualAbsent" class="danger" disabled>Mark Absent</button>
+      <button type="button" id="manualPresent" class="primary" disabled>Mark Present</button>
+      <button type="button" id="manualAbsent" class="danger" disabled>Mark Absent</button>
     </div>
-
-    <p class="note">
-      Your original student order is kept exactly as supplied.
-      Roll numbers are not sorted.
-    </p>
   </section>
 
   <!-- ONE BY ONE -->
@@ -119,18 +100,18 @@
     <p id="seqProgress" class="note center">0 of 57 marked</p>
 
     <div class="actions two">
-      <button id="seqPresent" class="primary">✓ Present</button>
-      <button id="seqAbsent" class="danger">✕ Absent</button>
+      <button type="button" id="seqPresent" class="primary">✓ Present</button>
+      <button type="button" id="seqAbsent" class="danger">✕ Absent</button>
     </div>
 
     <div class="actions two secondary-actions">
-      <button id="seqBack" class="secondary">Previous</button>
-      <button id="seqNext" class="secondary">Next / Skip</button>
+      <button type="button" id="seqBack" class="secondary">Previous</button>
+      <button type="button" id="seqNext" class="secondary">Next / Skip</button>
     </div>
 
     <p class="note">
       Mark each student to move to the next unmarked student.
-      Skipped students remain pending until you finish attendance.
+      Skipped students remain pending.
     </p>
   </section>
 
@@ -147,9 +128,9 @@
   <section class="finish">
     <div>
       <h3>Finish today's attendance</h3>
-      <p>All students still unmarked will be changed to Absent.</p>
+      <p>All remaining unmarked students will be changed to Absent.</p>
     </div>
-    <button id="finishBtn" class="finish-btn">
+    <button type="button" id="finishBtn" class="finish-btn">
       Finish &amp; mark pending absent
     </button>
   </section>
@@ -157,23 +138,23 @@
   <!-- REPORT -->
   <section class="report">
     <h3>Share attendance with parents</h3>
-    <p>Only students marked Present will appear in the shared report.</p>
+    <p>Only students marked Present will appear in the report.</p>
 
     <div class="actions two">
-      <button id="shareBtn" class="whatsapp">Share report</button>
-      <button id="copyBtn" class="secondary">Copy report</button>
+      <button type="button" id="shareBtn" class="whatsapp">Share report</button>
+      <button type="button" id="copyBtn" class="secondary">Copy report</button>
     </div>
 
-    <button id="csvBtn" class="wide secondary">Export CSV backup</button>
-    <button id="resetBtn" class="text-button">Clear this date's attendance</button>
+    <button type="button" id="csvBtn" class="wide secondary">Export CSV backup</button>
+    <button type="button" id="resetBtn" class="text-button">Clear this date's attendance</button>
   </section>
 
   <footer>
-    Attendance is saved on this phone only. Export a CSV backup regularly.
+    Attendance is saved on this device. Export a CSV backup regularly.
   </footer>
 
 </main>
 
-<script src="app.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
