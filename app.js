@@ -1,17 +1,17 @@
 "use strict";
 
-/* Keep this key unchanged to preserve saved attendance records. */
+/* Do not change this key: it preserves existing saved attendance. */
 const STORAGE_KEY = "classAttendance_v1";
 
-/* STUDENT ROSTER */
+/* ORIGINAL REPOSITORY ROSTER */
 const STUDENTS = [
-  {roll:"301",name:"ANISH GOWDA S M"},
+  {roll:"301",name:"ANISH GOWDA SM"},
   {roll:"302",name:"ARYAN GOWDA N R"},
   {roll:"303",name:"AYUSH R"},
   {roll:"304",name:"BHANUPRAKASH H D"},
   {roll:"305",name:"BHARATH S"},
   {roll:"306",name:"BHAVANI"},
-  {roll:"308",name:"CHANDAN KR"},
+  {roll:"308",name:"CHANDAN K R"},
   {roll:"309",name:"CHETHAN M"},
   {roll:"311",name:"DARSHAN ΝΑΙΚ Κ"},
   {roll:"314",name:"DHANUSH K"},
@@ -19,9 +19,9 @@ const STUDENTS = [
   {roll:"317",name:"GANESH S"},
   {roll:"318",name:"GAUTAM M ISHWAR"},
   {roll:"319",name:"HARSHA B T"},
-  {roll:"320",name:"HARSHA R G"},
+  {roll:"320",name:"HARSHA RG"},
   {roll:"321",name:"HARSHAVARDHAN K"},
-  {roll:"324",name:"HEMANTH K G"},
+  {roll:"324",name:"HEMANTH KG"},
   {roll:"322",name:"HARSHITHGOWDA R K"},
   {roll:"325",name:"HEMANTH KUMAR G"},
   {roll:"326",name:"HEMANTH KUMAR M"},
@@ -69,17 +69,16 @@ const $ = selector => document.querySelector(selector);
 let state = loadState();
 let currentIndex = 0;
 let typed = "";
-let activeMode = "sequential";
 
 /* DATE FUNCTIONS */
 
 function today() {
-  const date = new Date();
+  const d = new Date();
 
   return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0")
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
   ].join("-");
 }
 
@@ -113,7 +112,7 @@ function loadState() {
       return saved;
     }
   } catch (error) {
-    console.error("Could not load attendance:", error);
+    console.error("Could not load saved attendance:", error);
   }
 
   return { records: {} };
@@ -124,7 +123,7 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     return true;
   } catch (error) {
-    alert("Unable to save attendance. Check your browser storage.");
+    alert("Unable to save attendance. Please check your device storage.");
     console.error(error);
     return false;
   }
@@ -152,7 +151,7 @@ function setStatus(roll, status) {
   render();
 }
 
-/* HELPERS */
+/* GENERAL HELPERS */
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -196,7 +195,7 @@ function counts() {
   };
 }
 
-/* SUMMARY */
+/* SUMMARY DISPLAY */
 
 function renderStats() {
   const c = counts();
@@ -398,8 +397,6 @@ function render() {
 /* MODE NAVIGATION */
 
 function switchMode(mode) {
-  activeMode = mode;
-
   document.querySelectorAll(".nav-item").forEach(button => {
     button.classList.toggle(
       "active",
@@ -463,37 +460,43 @@ function finishAttendance() {
   alert("Attendance completed successfully.");
 }
 
-/* PRESENT AND ABSENT REPORT */
+/* GET STUDENT GROUPS */
+
+function getAttendanceGroups() {
+  const record = dateRecord();
+
+  return {
+    present: STUDENTS.filter(
+      student => record[student.roll] === "Present"
+    ),
+    absent: STUDENTS.filter(
+      student => record[student.roll] === "Absent"
+    )
+  };
+}
+
+/* COMPLETE REPORT: PRESENT + ABSENT + COUNTS */
 
 function reportText() {
-  const record = dateRecord();
+  const groups = getAttendanceGroups();
+  const c = counts();
   const date = formatReportDate($("#attendanceDate").value);
-
-  const present = STUDENTS.filter(
-    student => record[student.roll] === "Present"
-  );
-
-  const absent = STUDENTS.filter(
-    student => record[student.roll] === "Absent"
-  );
-
-  const pending = STUDENTS.length - present.length - absent.length;
 
   const lines = [
     `Today's (${date}) Attendance Report`,
     "",
-    `Total Students: ${STUDENTS.length}`,
-    `Present: ${present.length}`,
-    `Absent: ${absent.length}`,
-    `Pending: ${pending}`,
+    `Total Students: ${c.total}`,
+    `Present: ${c.present}`,
+    `Absent: ${c.absent}`,
+    `Pending: ${c.unmarked}`,
     "",
     "PRESENT LIST"
   ];
 
-  if (present.length === 0) {
+  if (groups.present.length === 0) {
     lines.push("No students marked present.");
   } else {
-    present.forEach((student, index) => {
+    groups.present.forEach((student, index) => {
       lines.push(
         `${index + 1}.) ${formatStudentName(student.name)}`
       );
@@ -502,10 +505,10 @@ function reportText() {
 
   lines.push("", "ABSENT LIST");
 
-  if (absent.length === 0) {
+  if (groups.absent.length === 0) {
     lines.push("No students marked absent.");
   } else {
-    absent.forEach((student, index) => {
+    groups.absent.forEach((student, index) => {
       lines.push(
         `${index + 1}.) ${formatStudentName(student.name)}`
       );
@@ -515,7 +518,113 @@ function reportText() {
   return lines.join("\n");
 }
 
-/* SHARE REPORT */
+/* PRESENT-ONLY REPORT */
+
+function presentOnlyText() {
+  const groups = getAttendanceGroups();
+  const date = formatReportDate($("#attendanceDate").value);
+
+  const lines = [
+    `Today's (${date}) Present Students`,
+    "",
+    `Total Present: ${groups.present.length}`,
+    "",
+    "PRESENT LIST"
+  ];
+
+  if (groups.present.length === 0) {
+    lines.push("No students marked present.");
+  } else {
+    groups.present.forEach((student, index) => {
+      lines.push(
+        `${index + 1}.) ${formatStudentName(student.name)}`
+      );
+    });
+  }
+
+  return lines.join("\n");
+}
+
+/* ABSENT-ONLY REPORT */
+
+function absentOnlyText() {
+  const groups = getAttendanceGroups();
+  const date = formatReportDate($("#attendanceDate").value);
+
+  const lines = [
+    `Today's (${date}) Absent Students`,
+    "",
+    `Total Absent: ${groups.absent.length}`,
+    "",
+    "ABSENT LIST"
+  ];
+
+  if (groups.absent.length === 0) {
+    lines.push("No students marked absent.");
+  } else {
+    groups.absent.forEach((student, index) => {
+      lines.push(
+        `${index + 1}.) ${formatStudentName(student.name)}`
+      );
+    });
+  }
+
+  return lines.join("\n");
+}
+
+/* COPY HELPER */
+
+async function copyText(text, successMessage) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      if (!copied) throw new Error("Copy failed");
+    }
+
+    alert(successMessage);
+  } catch (error) {
+    console.error("Copy error:", error);
+    alert("Unable to copy. Please try again.");
+  }
+}
+
+/* THREE COPY OPTIONS */
+
+function copyPresentOnly() {
+  copyText(
+    presentOnlyText(),
+    "Present students copied successfully!"
+  );
+}
+
+function copyAbsentOnly() {
+  copyText(
+    absentOnlyText(),
+    "Absent students copied successfully!"
+  );
+}
+
+function copyBothLists() {
+  copyText(
+    reportText(),
+    "Complete attendance report copied successfully!"
+  );
+}
+
+/* SHARE COMPLETE REPORT */
 
 async function shareReport() {
   const text = reportText();
@@ -539,37 +648,7 @@ async function shareReport() {
   window.open(whatsappUrl, "_blank");
 }
 
-/* COPY REPORT */
-
-async function copyReport() {
-  const text = reportText();
-
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      const copied = document.execCommand("copy");
-      textarea.remove();
-
-      if (!copied) throw new Error("Copy failed");
-    }
-
-    alert("Attendance report copied successfully.");
-  } catch (error) {
-    console.error(error);
-    alert("Copy failed. Please use Share report.");
-  }
-}
-
-/* EXPORT CSV */
+/* CSV EXPORT - REGISTRATION NUMBERS INCLUDED */
 
 function exportCSV() {
   const rawDate = $("#attendanceDate").value;
@@ -666,7 +745,11 @@ $("#seqBack").addEventListener("click", goPrevious);
 $("#seqNext").addEventListener("click", skipNext);
 $("#finishBtn").addEventListener("click", finishAttendance);
 $("#shareBtn").addEventListener("click", shareReport);
-$("#copyBtn").addEventListener("click", copyReport);
+
+$("#copyPresentBtn").addEventListener("click", copyPresentOnly);
+$("#copyAbsentBtn").addEventListener("click", copyAbsentOnly);
+$("#copyBothBtn").addEventListener("click", copyBothLists);
+
 $("#csvBtn").addEventListener("click", exportCSV);
 $("#resetBtn").addEventListener("click", resetDay);
 
@@ -712,7 +795,7 @@ function startApp() {
 
 startApp();
 
-/* UPDATE DATE WHEN APP RETURNS AFTER MIDNIGHT */
+/* AUTOMATIC DATE UPDATE AFTER MIDNIGHT */
 
 let appOpenedDate = today();
 
