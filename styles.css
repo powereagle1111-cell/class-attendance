@@ -7,7 +7,6 @@
   --surface: #ffffff;
   --bg: #f4f6fb;
   --purple: #6655df;
-  --purple-dark: #5140c7;
   --green: #159b69;
   --red: #e34f60;
   --amber: #d89528;
@@ -42,6 +41,7 @@ button, input {
 button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button:disabled {
@@ -56,6 +56,8 @@ button:disabled {
   padding: 0 22px 50px;
 }
 
+/* HEADER */
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -63,8 +65,8 @@ button:disabled {
   padding: 28px 28px 32px;
   color: white;
   background:
-    radial-gradient(circle at 90% 12%, rgba(139, 123, 255, .35), transparent 28%),
-    radial-gradient(circle at 10% 95%, rgba(65, 105, 255, .25), transparent 35%),
+    radial-gradient(circle at 90% 12%, rgba(139,123,255,.35), transparent 28%),
+    radial-gradient(circle at 10% 95%, rgba(65,105,255,.25), transparent 35%),
     linear-gradient(135deg, #111827 0%, #20244c 58%, #443b91 100%);
   border-radius: 0 0 30px 30px;
 }
@@ -206,6 +208,8 @@ button:disabled {
   color-scheme: dark;
 }
 
+/* SUMMARY */
+
 .overview {
   padding-top: 27px;
 }
@@ -344,6 +348,8 @@ button:disabled {
   font-size: 10px;
 }
 
+/* NAVIGATION */
+
 .bottom-nav {
   position: sticky;
   z-index: 5;
@@ -388,6 +394,8 @@ button:disabled {
   background: linear-gradient(135deg, #6655df, #5140c7);
   box-shadow: 0 5px 12px rgba(102,85,223,.22);
 }
+
+/* PANELS AND STUDENT CARD */
 
 .panel {
   margin-bottom: 15px;
@@ -500,7 +508,9 @@ button:disabled {
   font-weight: 700;
 }
 
-.mark-actions, .navigation-actions, .report-actions {
+/* ACTION BUTTONS */
+
+.mark-actions, .navigation-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -550,6 +560,8 @@ button:disabled {
   margin: 15px 2px 0;
   text-align: center;
 }
+
+/* MANUAL ENTRY */
 
 .field-label {
   display: block;
@@ -659,6 +671,8 @@ button:disabled {
   font-size: 12px;
 }
 
+/* STUDENT DIRECTORY */
+
 .search-input {
   margin-bottom: 13px;
   font-size: 12px;
@@ -710,6 +724,8 @@ button:disabled {
   font-size: 10px;
 }
 
+/* FINISH ATTENDANCE */
+
 .finish-card {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -757,35 +773,48 @@ button:disabled {
   font-weight: 800;
 }
 
-.report-icon, .mode-icon {
-  display: grid;
-  place-items: center;
-  width: 37px;
-  height: 37px;
-  color: #6655d5;
-  border-radius: 12px;
-  background: #f0eeff;
-  font-size: 18px;
-}
+/* REPORT AND COPY OPTIONS */
 
 .report-panel .section-description {
   margin-top: -8px;
 }
 
 .share-btn, .copy-btn, .csv-btn {
-  min-height: 47px;
+  min-height: 48px;
+  padding: 10px;
   border: 0;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 800;
+  line-height: 1.4;
 }
 
 .share-btn {
+  width: 100%;
+  margin-bottom: 10px;
   color: white;
-  background: #159b69;
+  background: linear-gradient(120deg, #11855d, #20ac79);
+  box-shadow: 0 6px 15px rgba(17,133,93,.15);
 }
 
-.copy-btn {
+.report-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.present-copy {
+  color: #118457;
+  background: #e3f7ed;
+}
+
+.absent-copy {
+  color: #d34455;
+  background: #ffeaed;
+}
+
+.both-copy {
+  grid-column: 1 / -1;
   color: #5d4dcc;
   background: #efedff;
 }
@@ -808,6 +837,8 @@ button:disabled {
   font-size: 11px;
   font-weight: 700;
 }
+
+/* FOOTER */
 
 footer {
   display: grid;
@@ -839,6 +870,8 @@ footer p {
 footer small {
   font-size: 10px;
 }
+
+/* INTERACTION AND RESPONSIVE */
 
 button:not(:disabled):active {
   transform: scale(.98);
@@ -931,6 +964,10 @@ button:not(:disabled):active {
 
   .counter {
     font-size: 9px;
+  }
+
+  .report-actions button {
+    font-size: 10px;
   }
 }
 
