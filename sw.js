@@ -1,4 +1,4 @@
-const CACHE_NAME = "class-attendance-app-v8";
+const CACHE_NAME = "attendly-attendance-v10";
 
 const FILES_TO_CACHE = [
   "./",
@@ -21,13 +21,11 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(cacheNames => {
-        return Promise.all(
-          cacheNames
-            .filter(name => name !== CACHE_NAME)
-            .map(name => caches.delete(name))
-        );
-      })
+      .then(cacheNames => Promise.all(
+        cacheNames
+          .filter(name => name !== CACHE_NAME)
+          .map(name => caches.delete(name))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -42,7 +40,7 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
-  /* Page navigation: network first, offline cache fallback */
+  /* Network first for page navigation */
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -50,9 +48,8 @@ self.addEventListener("fetch", event => {
           if (response && response.ok) {
             const copy = response.clone();
 
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put("./index.html", copy);
-            });
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put("./index.html", copy));
           }
 
           return response;
@@ -63,7 +60,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  /* App files: cache first */
+  /* Cache first for app files */
   event.respondWith(
     caches.match(request)
       .then(cachedResponse => {
@@ -73,9 +70,8 @@ self.addEventListener("fetch", event => {
           if (response && response.ok) {
             const copy = response.clone();
 
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put(request, copy);
-            });
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(request, copy));
           }
 
           return response;
