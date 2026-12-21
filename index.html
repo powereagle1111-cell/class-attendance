@@ -1,515 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101b38">
-  <meta name="description" content="Smart offline class attendance manager">
-  <title>Attendly | Class Manager</title>
-
+  <meta name="theme-color" content="#111827">
+  <title>Class Attendance</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
-
-  <style>
-    :root {
-      --premium-bg: #f3f5fb;
-      --premium-ink: #17213d;
-      --premium-muted: #8992a8;
-      --premium-blue: #526df5;
-      --premium-purple: #8065f5;
-    }
-
-    body {
-      background: #edf0f8;
-      color: var(--premium-ink);
-    }
-
-    .app-shell {
-      max-width: 760px;
-      padding: 0 18px 115px;
-      background: var(--premium-bg);
-      box-shadow: 0 0 70px rgba(25, 37, 75, .07);
-    }
-
-    .app-header {
-      position: relative;
-      overflow: hidden;
-      min-height: 165px;
-      margin: 0 -18px;
-      padding: 24px 22px 42px;
-      align-items: flex-start;
-      background: linear-gradient(135deg, #101b38 0%, #253b78 58%, #526df5 120%);
-      border-radius: 0 0 32px 32px;
-      box-shadow: none;
-    }
-
-    .app-header::before,
-    .app-header::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .app-header::before {
-      width: 230px;
-      height: 230px;
-      right: -75px;
-      top: -110px;
-    }
-
-    .app-header::after {
-      width: 165px;
-      height: 165px;
-      right: 25px;
-      top: 65px;
-    }
-
-    .brand,
-    .date-control {
-      position: relative;
-      z-index: 1;
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      color: white;
-      background: linear-gradient(145deg, #7d91ff, #526df5);
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 15px;
-      box-shadow: 0 7px 20px rgba(0,0,0,.18);
-    }
-
-    .brand h1 {
-      font-size: 20px;
-      letter-spacing: -.7px;
-    }
-
-    .brand p {
-      color: #bdc9f5;
-      letter-spacing: .3px;
-    }
-
-    .date-control {
-      color: #e7ebff;
-      font-size: 10px;
-    }
-
-    .date-control input {
-      background: rgba(255,255,255,.12);
-      border-color: rgba(255,255,255,.17);
-      border-radius: 10px;
-    }
-
-    .welcome-row {
-      position: relative;
-      z-index: 2;
-      margin-top: -23px;
-      padding: 20px 17px;
-      background: white;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 21px;
-      box-shadow: 0 12px 30px rgba(29,44,88,.09);
-    }
-
-    .welcome-row h2 {
-      font-size: 21px;
-      letter-spacing: -.8px;
-    }
-
-    .welcome-subtitle {
-      font-size: 12px;
-    }
-
-    .today-icon {
-      width: 47px;
-      height: 47px;
-      color: #526df5;
-      background: #eef0ff;
-      border-radius: 16px;
-    }
-
-    .summary-card {
-      position: relative;
-      overflow: hidden;
-      margin-top: 17px;
-      padding: 21px;
-      background: linear-gradient(120deg, #24386f, #465ee4 75%, #7965ed);
-      border: 1px solid rgba(255,255,255,.3);
-      border-radius: 23px;
-      box-shadow: 0 12px 25px rgba(61,82,183,.18);
-    }
-
-    .summary-card::after {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      right: -95px;
-      bottom: -120px;
-      border: 28px solid rgba(255,255,255,.07);
-      border-radius: 50%;
-    }
-
-    .summary-heading,
-    .summary-stats,
-    .progress-track {
-      position: relative;
-      z-index: 1;
-    }
-
-    .summary-heading strong {
-      font-size: 34px;
-    }
-
-    .summary-percent {
-      display: grid;
-      width: 59px;
-      height: 59px;
-      place-items: center;
-      border: 3px solid rgba(255,255,255,.42);
-      border-radius: 50%;
-      font-size: 14px;
-      background: rgba(255,255,255,.1);
-    }
-
-    .summary-stats {
-      padding-top: 4px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      top: auto;
-      bottom: max(12px, env(safe-area-inset-bottom));
-      left: 50%;
-      z-index: 20;
-      width: min(calc(100% - 30px), 510px);
-      margin: 0;
-      padding: 8px;
-      transform: translateX(-50%);
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid rgba(255,255,255,.9);
-      border-radius: 20px;
-      box-shadow: 0 10px 35px rgba(20,31,68,.17);
-      backdrop-filter: blur(18px);
-      background: rgba(255,255,255,.94);
-    }
-
-    .nav-item {
-      min-height: 55px;
-      flex-direction: column;
-      gap: 3px;
-      border-radius: 14px;
-      font-size: 10px;
-    }
-
-    .nav-icon {
-      font-size: 19px;
-    }
-
-    .nav-item.active {
-      background: linear-gradient(135deg, #263b85, #536cf0);
-      box-shadow: 0 5px 13px rgba(63,85,190,.25);
-    }
-
-    .content-panel {
-      margin-top: 25px;
-    }
-
-    .section-heading {
-      margin-bottom: 14px;
-    }
-
-    .section-heading h2 {
-      font-size: 21px;
-      letter-spacing: -.6px;
-    }
-
-    .eyebrow {
-      font-size: 9px;
-    }
-
-    .position-chip {
-      border-radius: 20px;
-      padding: 9px 12px;
-    }
-
-    .student-card {
-      overflow: hidden;
-      padding: 20px 17px 19px;
-      border: 1px solid #e8ebf7;
-      border-radius: 25px;
-      box-shadow: 0 12px 35px rgba(34,48,91,.075);
-    }
-
-    .student-card-top {
-      padding-bottom: 12px;
-      border-bottom: 1px solid #f0f1f6;
-    }
-
-    .avatar-circle {
-      width: 78px;
-      height: 78px;
-      margin-top: 23px;
-      color: white;
-      background: linear-gradient(145deg, #526df5, #9175f6);
-      border: 5px solid #f0f1ff;
-      box-shadow: 0 6px 17px rgba(82,109,245,.19);
-      font-size: 30px;
-    }
-
-    .roll-number {
-      font-size: 17px;
-    }
-
-    .student-card h2 {
-      font-size: 24px;
-      letter-spacing: -.8px;
-    }
-
-    .student-card-hint {
-      margin-bottom: 21px;
-    }
-
-    .mark-button {
-      min-height: 61px;
-      border-radius: 16px;
-      font-size: 15px;
-    }
-
-    .present-button {
-      background: linear-gradient(135deg, #13a875, #087c57);
-      box-shadow: 0 7px 17px rgba(19,168,117,.2);
-    }
-
-    .absent-button {
-      background: linear-gradient(135deg, #f06c73, #d94352);
-      box-shadow: 0 7px 17px rgba(217,67,82,.17);
-    }
-
-    .student-navigation {
-      margin-top: 14px;
-    }
-
-    .student-navigation .outline-button {
-      min-height: 48px;
-      border-radius: 14px;
-    }
-
-    .progress-caption {
-      font-weight: 650;
-    }
-
-    .manual-card,
-    .report-card {
-      border-radius: 22px;
-      box-shadow: 0 12px 30px rgba(34,48,91,.065);
-    }
-
-    .roll-input {
-      border-radius: 14px;
-    }
-
-    .keypad button {
-      min-height: 54px;
-      border-radius: 14px;
-      background: #f3f5fb;
-    }
-
-    .student-row {
-      border-radius: 15px;
-      padding: 14px;
-      box-shadow: 0 4px 12px rgba(34,48,91,.035);
-    }
-
-    .finish-card {
-      border-radius: 18px;
-      padding: 15px;
-    }
-
-    .report-card {
-      padding: 19px;
-    }
-
-    .share-button {
-      min-height: 53px;
-      border-radius: 15px;
-      background: linear-gradient(120deg, #11855d, #20ac79);
-      box-shadow: 0 6px 15px rgba(17,133,93,.15);
-    }
-
-    .app-footer {
-      padding-bottom: 12px;
-    }
-
-    @media (min-width: 700px) {
-      .app-shell {
-        padding-right: 34px;
-        padding-left: 34px;
-      }
-
-      .app-header {
-        margin-right: -34px;
-        margin-left: -34px;
-        padding-right: 34px;
-        padding-left: 34px;
-      }
-
-      .bottom-nav {
-        position: sticky;
-        top: 10px;
-        bottom: auto;
-        left: auto;
-        width: min(100%, 430px);
-        margin: 22px auto;
-        transform: none;
-      }
-
-      .welcome-row {
-        margin-top: -23px;
-      }
-    }
-  </style>
 </head>
-
 <body>
-<main class="app-shell">
+  <main class="app">
 
-  <header class="app-header">
-    <div class="brand">
-      <div class="brand-icon">✓</div>
-      <div>
-        <h1>Attendly</h1>
-        <p>SMART CLASS MANAGER</p>
-      </div>
-    </div>
-
-    <label class="date-control">
-      <span id="dateDayText">Loading date...</span>
-      <input type="date" id="attendanceDate" aria-label="Attendance date">
-    </label>
-  </header>
-
-  <section class="welcome-row">
-    <div>
-      <p class="eyebrow">WELCOME BACK</p>
-      <h2>Daily attendance</h2>
-      <p class="welcome-subtitle">Let's keep your classroom organised.</p>
-    </div>
-    <div class="today-icon">▦</div>
-  </section>
-
-  <section class="summary-card">
-    <div class="summary-heading">
-      <div>
-        <span class="summary-label">CLASS ATTENDANCE</span>
-        <strong><span id="presentCount">0</span><small> / <span id="totalCount">57</span></small></strong>
-        <span class="summary-label">Students present today</span>
-      </div>
-      <div class="summary-percent" id="attendancePercent">0%</div>
-    </div>
-
-    <div class="progress-track">
-      <div id="progressFill" class="progress-fill"></div>
-    </div>
-
-    <div class="summary-stats">
-      <div class="mini-stat">
-        <span class="dot green-dot"></span>
-        <span>Present</span>
-        <b id="presentSmall">0</b>
-      </div>
-      <div class="mini-stat">
-        <span class="dot red-dot"></span>
-        <span>Absent</span>
-        <b id="absentCount">0</b>
-      </div>
-      <div class="mini-stat">
-        <span class="dot amber-dot"></span>
-        <span>Pending</span>
-        <b id="unmarkedCount">57</b>
-      </div>
-    </div>
-  </section>
-
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button type="button" class="nav-item active" data-mode="sequential">
-      <span class="nav-icon">◉</span>
-      <span>Attendance</span>
-    </button>
-    <button type="button" class="nav-item" data-mode="manual">
-      <span class="nav-icon">⌕</span>
-      <span>Manual</span>
-    </button>
-    <button type="button" class="nav-item" data-mode="list">
-      <span class="nav-icon">☷</span>
-      <span>Students</span>
-    </button>
-  </nav>
-
-  <section id="sequentialPanel" class="content-panel">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">ATTENDANCE SESSION</p>
-        <h2>Mark student</h2>
-      </div>
-      <span id="seqPosition" class="position-chip">Student 1 of 57</span>
-    </div>
-
-    <div class="student-card">
-      <div class="student-card-top">
-        <span class="student-card-label">STUDENT PROFILE</span>
-        <span id="seqStatus" class="status-badge pending">Not marked</span>
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-icon">✓</div>
+          <div>
+            <p class="eyebrow">CLASSROOM MANAGEMENT</p>
+            <h1>Attendance</h1>
+          </div>
+        </div>
+        <div class="live-pill"><span></span> Attendance</div>
       </div>
 
-      <div class="avatar-circle" id="studentAvatar">A</div>
+      <div class="welcome">
+        <p class="welcome-small">WELCOME BACK</p>
+        <h2>Let's take attendance.</h2>
+        <p>Keep your classroom records simple and organised.</p>
+      </div>
 
-      <div class="roll-label">REGISTRATION NUMBER</div>
-      <div class="roll-number" id="seqRoll">301</div>
+      <div class="date-card">
+        <div class="date-icon">▦</div>
+        <label for="attendanceDate">
+          <span>ATTENDANCE DATE</span>
+          <strong id="dateDayText">Loading date...</strong>
+        </label>
+        <input type="date" id="attendanceDate" aria-label="Attendance date">
+      </div>
+    </header>
 
-      <h2 id="seqName">ANISH GOWDA SM</h2>
-      <p class="student-card-hint">Choose the attendance status below</p>
+    <section class="overview">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TODAY'S OVERVIEW</p>
+          <h2>Class summary</h2>
+        </div>
+        <span class="summary-tag">Live updates</span>
+      </div>
 
-      <div class="attendance-actions">
-        <button type="button" id="seqPresent" class="mark-button present-button">
-          <span class="button-symbol">✓</span>
-          <span>Present</span>
+      <div class="stats">
+        <article class="stat total-stat">
+          <span class="stat-icon">▣</span>
+          <strong id="totalCount">57</strong>
+          <span class="stat-label">Total students</span>
+        </article>
+        <article class="stat present-stat">
+          <span class="stat-icon">✓</span>
+          <strong id="presentCount">0</strong>
+          <span class="stat-label">Present</span>
+        </article>
+        <article class="stat absent-stat">
+          <span class="stat-icon">×</span>
+          <strong id="absentCount">0</strong>
+          <span class="stat-label">Absent</span>
+        </article>
+        <article class="stat pending-stat">
+          <span class="stat-icon">◷</span>
+          <strong id="unmarkedCount">57</strong>
+          <span class="stat-label">Pending</span>
+        </article>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-heading">
+          <span>Attendance progress</span>
+          <strong id="attendancePercent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill"></div>
+        </div>
+        <p><span id="presentSmall">0</span> students present so far</p>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Attendance modes">
+      <button type="button" class="nav-item active" data-mode="sequential">
+        <span>◉</span><small>One by one</small>
+      </button>
+      <button type="button" class="nav-item" data-mode="manual">
+        <span>⌕</span><small>Manual entry</small>
+      </button>
+      <button type="button" class="nav-item" data-mode="list">
+        <span>☷</span><small>Student list</small>
+      </button>
+    </nav>
+
+    <section id="sequentialPanel" class="panel attendance-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">QUICK ATTENDANCE</p>
+          <h2>Mark student</h2>
+        </div>
+        <span class="counter" id="seqPosition">Student 1 of 57</span>
+      </div>
+
+      <div class="student-card">
+        <div class="student-card-top">
+          <span class="student-label">CURRENT STUDENT</span>
+          <span id="seqStatus" class="status-badge pending">Not marked</span>
+        </div>
+        <div class="avatar" id="studentAvatar">A</div>
+        <div class="student-details">
+          <span class="roll-label">REGISTRATION NUMBER</span>
+          <strong class="roll-number" id="seqRoll">301</strong>
+          <h2 id="seqName">ANISH GOWDA SM</h2>
+        </div>
+        <div class="student-card-footer">
+          <span>Attendance sequence</span>
+          <span id="seqProgress">0 of 57 marked</span>
+        </div>
+      </div>
+
+      <div class="mark-actions">
+        <button type="button" id="seqPresent" class="action-btn present-btn">
+          <span>✓</span> Present
         </button>
-
-        <button type="button" id="seqAbsent" class="mark-button absent-button">
-          <span class="button-symbol">✕</span>
-          <span>Absent</span>
+        <button type="button" id="seqAbsent" class="action-btn absent-btn">
+          <span>×</span> Absent
         </button>
       </div>
-    </div>
 
-    <div class="student-navigation">
-      <button type="button" id="seqBack" class="outline-button">← Previous</button>
-      <button type="button" id="seqNext" class="outline-button">Skip / Next →</button>
-    </div>
-
-    <p id="seqProgress" class="progress-caption">0 of 57 marked</p>
-  </section>
-
-  <section id="manualPanel" class="content-panel" hidden>
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">QUICK MARKING</p>
-        <h2>Manual attendance</h2>
+      <div class="navigation-actions">
+        <button type="button" id="seqBack" class="secondary-btn">← Previous</button>
+        <button type="button" id="seqNext" class="secondary-btn">Skip / Next →</button>
       </div>
-    </div>
+      <p class="helper-text">Mark a student to automatically move to the next unmarked student. Skipped students remain pending.</p>
+    </section>
 
-    <div class="manual-card">
-      <label for="rollInput" class="field-label">Registration number</label>
-      <input id="rollInput" class="roll-input" type="text"
-        inputmode="numeric" autocomplete="off"
-        placeholder="Enter student number" maxlength="4">
+    <section id="manualPanel" class="panel" hidden>
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">QUICK LOOKUP</p>
+          <h2>Manual attendance</h2>
+        </div>
+        <span class="mode-icon">⌕</span>
+      </div>
+
+      <p class="section-description">Enter the student's registration number to find their record.</p>
+
+      <label class="field-label" for="rollInput">REGISTRATION NUMBER</label>
+      <input id="rollInput" class="roll-input" type="text" inputmode="numeric"
+        autocomplete="off" placeholder="Enter roll number" maxlength="4">
 
       <div id="manualResult" class="manual-result">
-        <div class="hint">Search for a student using their registration number.</div>
+        <div class="hint">Enter a registration number to find a student.</div>
       </div>
 
       <div class="keypad">
@@ -527,67 +171,59 @@
         <button type="button" data-key="back" class="key-utility">⌫</button>
       </div>
 
-      <div class="attendance-actions manual-actions">
-        <button type="button" id="manualPresent" class="mark-button present-button" disabled>✓ Present</button>
-        <button type="button" id="manualAbsent" class="mark-button absent-button" disabled>✕ Absent</button>
+      <div class="mark-actions">
+        <button type="button" id="manualPresent" class="action-btn present-btn" disabled>✓ Present</button>
+        <button type="button" id="manualAbsent" class="action-btn absent-btn" disabled>× Absent</button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="listPanel" class="content-panel" hidden>
-    <div class="section-heading">
+    <section id="listPanel" class="panel" hidden>
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CLASS DIRECTORY</p>
+          <h2>All students</h2>
+        </div>
+        <span class="counter">57 students</span>
+      </div>
+      <input id="studentSearch" class="search-input" type="search"
+        placeholder="Search name or registration number...">
+      <div id="studentList" class="student-list"></div>
+    </section>
+
+    <section class="finish-card">
+      <div class="finish-icon">✓</div>
       <div>
-        <p class="eyebrow">YOUR CLASSROOM</p>
-        <h2>All students</h2>
+        <h3>Finish attendance</h3>
+        <p>All remaining pending students will be marked absent.</p>
       </div>
-      <span class="position-chip">Student directory</span>
-    </div>
+      <button type="button" id="finishBtn">Finish attendance</button>
+    </section>
 
-    <input id="studentSearch" class="roll-input search-input"
-      type="search" placeholder="Search students...">
-
-    <div id="studentList" class="student-list"></div>
-  </section>
-
-  <section class="finish-card">
-    <div class="finish-icon">✓</div>
-    <div class="finish-copy">
-      <h3>Complete session</h3>
-      <p>Mark all remaining students absent.</p>
-    </div>
-    <button type="button" id="finishBtn" class="finish-button">Finish</button>
-  </section>
-
-  <section class="report-card">
-    <div class="report-heading">
-      <div class="report-icon">▤</div>
-      <div>
-        <h3>Attendance report</h3>
-        <p>Share or download today's attendance.</p>
+    <section class="panel report-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ATTENDANCE SUMMARY</p>
+          <h2>Share report</h2>
+        </div>
+        <span class="report-icon">↗</span>
       </div>
-    </div>
+      <p class="section-description">Share or copy the attendance report with separate Present and Absent lists.</p>
 
-    <button type="button" id="shareBtn" class="share-button">
-      <span>↗</span> Share attendance report
-    </button>
+      <div class="report-actions">
+        <button type="button" id="shareBtn" class="share-btn">↗ Share report</button>
+        <button type="button" id="copyBtn" class="copy-btn">▣ Copy report</button>
+      </div>
+      <button type="button" id="csvBtn" class="csv-btn">↓ Export CSV backup</button>
+      <button type="button" id="resetBtn" class="reset-btn">Clear this date's attendance</button>
+    </section>
 
-    <div class="report-actions">
-      <button type="button" id="copyBtn" class="outline-button">Copy report</button>
-      <button type="button" id="csvBtn" class="outline-button">Export CSV</button>
-    </div>
+    <footer>
+      <div class="footer-mark">✓</div>
+      <p>Class Attendance</p>
+      <small>Your attendance records are saved on this device.</small>
+    </footer>
 
-    <button type="button" id="resetBtn" class="reset-button">
-      Clear this date's attendance
-    </button>
-  </section>
-
-  <footer class="app-footer">
-    <span class="offline-indicator"></span>
-    Attendly · Your data stays on this device
-  </footer>
-
-</main>
-
-<script src="./app.js"></script>
+  </main>
+  <script src="./app.js"></script>
 </body>
 </html>
