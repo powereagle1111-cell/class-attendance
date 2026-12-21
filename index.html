@@ -4,226 +4,246 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111827">
-  <title>Class Attendance</title>
+  <meta name="description" content="Smart offline class attendance manager">
+  <title>Attendly | Class Attendance</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="app">
+<main class="app">
 
-    <header class="hero">
-      <div class="topbar">
-        <div class="brand">
-          <div class="brand-icon">✓</div>
-          <div>
-            <p class="eyebrow">CLASSROOM MANAGEMENT</p>
-            <h1>Attendance</h1>
-          </div>
-        </div>
-        <div class="live-pill"><span></span> Attendance</div>
-      </div>
-
-      <div class="welcome">
-        <p class="welcome-small">WELCOME BACK</p>
-        <h2>Let's take attendance.</h2>
-        <p>Keep your classroom records simple and organised.</p>
-      </div>
-
-      <div class="date-card">
-        <div class="date-icon">▦</div>
-        <label for="attendanceDate">
-          <span>ATTENDANCE DATE</span>
-          <strong id="dateDayText">Loading date...</strong>
-        </label>
-        <input type="date" id="attendanceDate" aria-label="Attendance date">
-      </div>
-    </header>
-
-    <section class="overview">
-      <div class="section-heading">
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✓</div>
         <div>
-          <p class="eyebrow">TODAY'S OVERVIEW</p>
-          <h2>Class summary</h2>
-        </div>
-        <span class="summary-tag">Live updates</span>
-      </div>
-
-      <div class="stats">
-        <article class="stat total-stat">
-          <span class="stat-icon">▣</span>
-          <strong id="totalCount">57</strong>
-          <span class="stat-label">Total students</span>
-        </article>
-        <article class="stat present-stat">
-          <span class="stat-icon">✓</span>
-          <strong id="presentCount">0</strong>
-          <span class="stat-label">Present</span>
-        </article>
-        <article class="stat absent-stat">
-          <span class="stat-icon">×</span>
-          <strong id="absentCount">0</strong>
-          <span class="stat-label">Absent</span>
-        </article>
-        <article class="stat pending-stat">
-          <span class="stat-icon">◷</span>
-          <strong id="unmarkedCount">57</strong>
-          <span class="stat-label">Pending</span>
-        </article>
-      </div>
-
-      <div class="progress-card">
-        <div class="progress-heading">
-          <span>Attendance progress</span>
-          <strong id="attendancePercent">0%</strong>
-        </div>
-        <div class="progress-track">
-          <div id="progressFill"></div>
-        </div>
-        <p><span id="presentSmall">0</span> students present so far</p>
-      </div>
-    </section>
-
-    <nav class="bottom-nav" aria-label="Attendance modes">
-      <button type="button" class="nav-item active" data-mode="sequential">
-        <span>◉</span><small>One by one</small>
-      </button>
-      <button type="button" class="nav-item" data-mode="manual">
-        <span>⌕</span><small>Manual entry</small>
-      </button>
-      <button type="button" class="nav-item" data-mode="list">
-        <span>☷</span><small>Student list</small>
-      </button>
-    </nav>
-
-    <section id="sequentialPanel" class="panel attendance-panel">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">QUICK ATTENDANCE</p>
-          <h2>Mark student</h2>
-        </div>
-        <span class="counter" id="seqPosition">Student 1 of 57</span>
-      </div>
-
-      <div class="student-card">
-        <div class="student-card-top">
-          <span class="student-label">CURRENT STUDENT</span>
-          <span id="seqStatus" class="status-badge pending">Not marked</span>
-        </div>
-        <div class="avatar" id="studentAvatar">A</div>
-        <div class="student-details">
-          <span class="roll-label">REGISTRATION NUMBER</span>
-          <strong class="roll-number" id="seqRoll">301</strong>
-          <h2 id="seqName">ANISH GOWDA SM</h2>
-        </div>
-        <div class="student-card-footer">
-          <span>Attendance sequence</span>
-          <span id="seqProgress">0 of 57 marked</span>
+          <p class="eyebrow">SMART CLASS MANAGER</p>
+          <h1>Attendly</h1>
         </div>
       </div>
+      <span class="live-pill"><span></span> Attendance</span>
+    </div>
 
-      <div class="mark-actions">
-        <button type="button" id="seqPresent" class="action-btn present-btn">
-          <span>✓</span> Present
-        </button>
-        <button type="button" id="seqAbsent" class="action-btn absent-btn">
-          <span>×</span> Absent
-        </button>
-      </div>
+    <div class="welcome">
+      <p class="welcome-small">WELCOME BACK</p>
+      <h2>Daily attendance.</h2>
+      <p>Let's keep your classroom organised.</p>
+    </div>
 
-      <div class="navigation-actions">
-        <button type="button" id="seqBack" class="secondary-btn">← Previous</button>
-        <button type="button" id="seqNext" class="secondary-btn">Skip / Next →</button>
-      </div>
-      <p class="helper-text">Mark a student to automatically move to the next unmarked student. Skipped students remain pending.</p>
-    </section>
+    <div class="date-card">
+      <div class="date-icon">▦</div>
+      <label for="attendanceDate">
+        <span>ATTENDANCE DATE</span>
+        <strong id="dateDayText">Loading date...</strong>
+      </label>
+      <input type="date" id="attendanceDate" aria-label="Attendance date">
+    </div>
+  </header>
 
-    <section id="manualPanel" class="panel" hidden>
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">QUICK LOOKUP</p>
-          <h2>Manual attendance</h2>
-        </div>
-        <span class="mode-icon">⌕</span>
-      </div>
-
-      <p class="section-description">Enter the student's registration number to find their record.</p>
-
-      <label class="field-label" for="rollInput">REGISTRATION NUMBER</label>
-      <input id="rollInput" class="roll-input" type="text" inputmode="numeric"
-        autocomplete="off" placeholder="Enter roll number" maxlength="4">
-
-      <div id="manualResult" class="manual-result">
-        <div class="hint">Enter a registration number to find a student.</div>
-      </div>
-
-      <div class="keypad">
-        <button type="button" data-key="1">1</button>
-        <button type="button" data-key="2">2</button>
-        <button type="button" data-key="3">3</button>
-        <button type="button" data-key="4">4</button>
-        <button type="button" data-key="5">5</button>
-        <button type="button" data-key="6">6</button>
-        <button type="button" data-key="7">7</button>
-        <button type="button" data-key="8">8</button>
-        <button type="button" data-key="9">9</button>
-        <button type="button" data-key="clear" class="key-utility">Clear</button>
-        <button type="button" data-key="0">0</button>
-        <button type="button" data-key="back" class="key-utility">⌫</button>
-      </div>
-
-      <div class="mark-actions">
-        <button type="button" id="manualPresent" class="action-btn present-btn" disabled>✓ Present</button>
-        <button type="button" id="manualAbsent" class="action-btn absent-btn" disabled>× Absent</button>
-      </div>
-    </section>
-
-    <section id="listPanel" class="panel" hidden>
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">CLASS DIRECTORY</p>
-          <h2>All students</h2>
-        </div>
-        <span class="counter">57 students</span>
-      </div>
-      <input id="studentSearch" class="search-input" type="search"
-        placeholder="Search name or registration number...">
-      <div id="studentList" class="student-list"></div>
-    </section>
-
-    <section class="finish-card">
-      <div class="finish-icon">✓</div>
+  <section class="overview">
+    <div class="section-heading">
       <div>
-        <h3>Finish attendance</h3>
-        <p>All remaining pending students will be marked absent.</p>
+        <p class="eyebrow">TODAY'S OVERVIEW</p>
+        <h2>Class summary</h2>
       </div>
-      <button type="button" id="finishBtn">Finish attendance</button>
-    </section>
+      <span class="summary-tag">Live updates</span>
+    </div>
 
-    <section class="panel report-panel">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">ATTENDANCE SUMMARY</p>
-          <h2>Share report</h2>
-        </div>
-        <span class="report-icon">↗</span>
+    <div class="stats">
+      <article class="stat total-stat">
+        <span class="stat-icon">▣</span>
+        <strong id="totalCount">57</strong>
+        <span class="stat-label">Total students</span>
+      </article>
+      <article class="stat present-stat">
+        <span class="stat-icon">✓</span>
+        <strong id="presentCount">0</strong>
+        <span class="stat-label">Present</span>
+      </article>
+      <article class="stat absent-stat">
+        <span class="stat-icon">×</span>
+        <strong id="absentCount">0</strong>
+        <span class="stat-label">Absent</span>
+      </article>
+      <article class="stat pending-stat">
+        <span class="stat-icon">◷</span>
+        <strong id="unmarkedCount">57</strong>
+        <span class="stat-label">Pending</span>
+      </article>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-heading">
+        <span>Attendance progress</span>
+        <strong id="attendancePercent">0%</strong>
       </div>
-      <p class="section-description">Share or copy the attendance report with separate Present and Absent lists.</p>
-
-      <div class="report-actions">
-        <button type="button" id="shareBtn" class="share-btn">↗ Share report</button>
-        <button type="button" id="copyBtn" class="copy-btn">▣ Copy report</button>
+      <div class="progress-track">
+        <div id="progressFill"></div>
       </div>
-      <button type="button" id="csvBtn" class="csv-btn">↓ Export CSV backup</button>
-      <button type="button" id="resetBtn" class="reset-btn">Clear this date's attendance</button>
-    </section>
+      <p><span id="presentSmall">0</span> students present so far</p>
+    </div>
+  </section>
 
-    <footer>
-      <div class="footer-mark">✓</div>
-      <p>Class Attendance</p>
-      <small>Your attendance records are saved on this device.</small>
-    </footer>
+  <nav class="bottom-nav" aria-label="Attendance modes">
+    <button type="button" class="nav-item active" data-mode="sequential">
+      <span>◉</span><small>One by one</small>
+    </button>
+    <button type="button" class="nav-item" data-mode="manual">
+      <span>⌕</span><small>Manual entry</small>
+    </button>
+    <button type="button" class="nav-item" data-mode="list">
+      <span>☷</span><small>Student list</small>
+    </button>
+  </nav>
 
-  </main>
-  <script src="./app.js"></script>
+  <section id="sequentialPanel" class="panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">QUICK ATTENDANCE</p>
+        <h2>Mark student</h2>
+      </div>
+      <span class="counter" id="seqPosition">Student 1 of 57</span>
+    </div>
+
+    <div class="student-card">
+      <div class="student-card-top">
+        <span class="student-label">CURRENT STUDENT</span>
+        <span id="seqStatus" class="status-badge pending">Not marked</span>
+      </div>
+      <div class="avatar" id="studentAvatar">A</div>
+      <div class="student-details">
+        <span class="roll-label">REGISTRATION NUMBER</span>
+        <strong class="roll-number" id="seqRoll">301</strong>
+        <h2 id="seqName">ANISH GOWDA SM</h2>
+      </div>
+      <div class="student-card-footer">
+        <span>Attendance sequence</span>
+        <span id="seqProgress">0 of 57 marked</span>
+      </div>
+    </div>
+
+    <div class="mark-actions">
+      <button type="button" id="seqPresent" class="action-btn present-btn">
+        <span>✓</span> Present
+      </button>
+      <button type="button" id="seqAbsent" class="action-btn absent-btn">
+        <span>×</span> Absent
+      </button>
+    </div>
+
+    <div class="navigation-actions">
+      <button type="button" id="seqBack" class="secondary-btn">← Previous</button>
+      <button type="button" id="seqNext" class="secondary-btn">Skip / Next →</button>
+    </div>
+    <p class="helper-text">Mark a student to move automatically to the next unmarked student. Skipped students remain pending.</p>
+  </section>
+
+  <section id="manualPanel" class="panel" hidden>
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">QUICK LOOKUP</p>
+        <h2>Manual attendance</h2>
+      </div>
+      <span class="mode-icon">⌕</span>
+    </div>
+
+    <p class="section-description">Enter a student's registration number to find their record.</p>
+    <label class="field-label" for="rollInput">REGISTRATION NUMBER</label>
+    <input id="rollInput" class="roll-input" type="text"
+      inputmode="numeric" autocomplete="off"
+      placeholder="Enter roll number" maxlength="4">
+
+    <div id="manualResult" class="manual-result">
+      <div class="hint">Enter a registration number to find a student.</div>
+    </div>
+
+    <div class="keypad">
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" data-key="clear" class="key-utility">Clear</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" data-key="back" class="key-utility">⌫</button>
+    </div>
+
+    <div class="mark-actions">
+      <button type="button" id="manualPresent" class="action-btn present-btn" disabled>✓ Present</button>
+      <button type="button" id="manualAbsent" class="action-btn absent-btn" disabled>× Absent</button>
+    </div>
+  </section>
+
+  <section id="listPanel" class="panel" hidden>
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">CLASS DIRECTORY</p>
+        <h2>All students</h2>
+      </div>
+      <span class="counter">57 students</span>
+    </div>
+    <input id="studentSearch" class="search-input" type="search"
+      placeholder="Search name or registration number...">
+    <div id="studentList" class="student-list"></div>
+  </section>
+
+  <section class="finish-card">
+    <div class="finish-icon">✓</div>
+    <div>
+      <h3>Finish attendance</h3>
+      <p>All remaining pending students will be marked absent.</p>
+    </div>
+    <button type="button" id="finishBtn">Finish attendance</button>
+  </section>
+
+  <section class="panel report-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">ATTENDANCE SUMMARY</p>
+        <h2>Share report</h2>
+      </div>
+      <span class="report-icon">↗</span>
+    </div>
+
+    <p class="section-description">
+      Choose exactly which attendance list you want to copy.
+    </p>
+
+    <button type="button" id="shareBtn" class="share-btn">
+      ↗ Share full report
+    </button>
+
+    <div class="report-actions">
+      <button type="button" id="copyPresentBtn" class="copy-btn present-copy">
+        ✓ Copy Present Only
+      </button>
+      <button type="button" id="copyAbsentBtn" class="copy-btn absent-copy">
+        × Copy Absent Only
+      </button>
+      <button type="button" id="copyBothBtn" class="copy-btn both-copy">
+        ▣ Copy Both Lists
+      </button>
+    </div>
+
+    <button type="button" id="csvBtn" class="csv-btn">
+      ↓ Export CSV backup
+    </button>
+    <button type="button" id="resetBtn" class="reset-btn">
+      Clear this date's attendance
+    </button>
+  </section>
+
+  <footer>
+    <div class="footer-mark">✓</div>
+    <p>Attendly · Class Attendance</p>
+    <small>Your attendance records are saved on this device.</small>
+  </footer>
+
+</main>
+<script src="./app.js"></script>
 </body>
 </html>
